@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kohhan Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#030303;
+--card:#0b0b0b;
+--text:#fff;
+--muted:#888;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:'Inter',sans-serif;
+padding-top:80px;
+background:
+linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.95)),
+url('bg.jpg') center/cover no-repeat;
+color:var(--text);
+scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(10px);
+transition:0.3s;
+z-index:1000;
+}
+
+nav.scrolled{
+padding:12px 8%;
+background:rgba(0,0,0,0.85);
+}
+
+nav h1{
+display:flex;
+align-items:center;
+gap:10px;
+font-family:'Playfair Display', serif;
+}
+
+nav img{
+height:28px;
+}
+
+nav a{
+margin-left:20px;
+text-decoration:none;
+color:white;
+font-size:14px;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:grid;
+align-items:center;
+padding:0 8%;
+}
+
+.hero h1{
+font-size:64px;
+font-family:'Playfair Display', serif;
+line-height:1.1;
+}
+
+.hero p{
+margin:20px 0;
+color:var(--muted);
+}
+
+.btn{
+padding:14px 28px;
+background:#fff;
+color:#000;
+border-radius:8px;
+text-decoration:none;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:translateY(-4px);
+}
+
+/* SECTION */
+.section{
+padding:100px 8%;
+opacity:0;
+transform:translateY(50px);
+transition:1s;
+}
+
+.section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+h2{
+margin-bottom:30px;
+font-family:'Playfair Display', serif;
+}
+
+/* GRID */
+.grid{
+display:grid;
+gap:25px;
+}
+
+/* PORTFOLIO */
+.portfolio{
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+}
+
+.card{
+background:var(--card);
+border-radius:14px;
+overflow:hidden;
+position:relative;
+transition:0.4s;
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.card img{
+width:100%;
+display:block;
+transition:0.5s;
+}
+
+.card:hover img{
+transform:scale(1.1);
+}
+
+.card::after{
+content:'View Project';
+position:absolute;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,0.6);
+color:white;
+font-size:14px;
+letter-spacing:2px;
+opacity:0;
+transition:0.3s;
+}
+
+.card:hover::after{
+opacity:1;
+}
+
+.card-content{
+padding:20px;
+}
+
+.category{
+font-size:12px;
+color:#aaa;
+letter-spacing:1px;
+}
+
+.card-content h3{
+margin:6px 0;
+font-size:18px;
+}
+
+.card-content p{
+font-size:14px;
+color:#777;
+line-height:1.6;
+}
+
+/* SERVICES */
+.services{
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+
+.service{
+background:var(--card);
+padding:25px;
+border-radius:12px;
+transition:0.3s;
+}
+
+.service:hover{
+transform:translateY(-5px);
+}
+
+/* CONTACT */
+input,textarea{
+width:100%;
+padding:12px;
+margin:10px 0;
+background:#111;
+border:none;
+color:white;
+border-radius:6px;
+}
+
+.submit-btn{
+padding:14px 28px;
+background:#fff;
+color:#000;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:30px;
+background:#0a0a0a;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.hero h1{font-size:40px;}
+}
+</style>
+</head>
+
+<body>
+
+<nav id="navbar">
+<h1>
+<img src="logo.png">
+<span>Kohhan Studio</span>
+</h1>
+<div>
+<a href="#">Home</a>
+<a href="#portfolio">Work</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<section class="hero">
+<div>
+<h1>Graphic Designer &<br>Visual Creator</h1>
+<p>Turning ideas into powerful visuals</p>
+<a href="#portfolio" class="btn">View My Work</a>
+</div>
+</section>
+
+<section id="portfolio" class="section">
+<h2>Selected Projects</h2>
+
+<div class="grid portfolio">
+
+<div class="card">
+<img src="logo1.jpg">
+<div class="card-content">
+<span class="category">Logo Design</span>
+<h3>Kohhan Brand Identity</h3>
+<p>Modern and minimal logo crafted to build strong brand recognition.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="jersey1.jpg">
+<div class="card-content">
+<span class="category">Jersey Design</span>
+<h3>Esport Team Jersey</h3>
+<p>Bold and aggressive design tailored for competitive teams.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="sosmed1.jpg">
+<div class="card-content">
+<span class="category">Social Media</span>
+<h3>Promo Campaign Visual</h3>
+<p>High-impact visuals to boost engagement and awareness.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<h2>Services</h2>
+
+<div class="grid services">
+<div class="service">Logo Design</div>
+<div class="service">Branding Kit</div>
+<div class="service">Jersey Design</div>
+<div class="service">Social Media Design</div>
+</div>
+
+</section>
+
+<section id="contact" class="section">
+<h2>Contact</h2>
+
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea placeholder="Message"></textarea>
+
+<button class="submit-btn">Send Message</button>
+</section>
+
+<footer>
+<p>© 2026 Kohhan</p>
+</footer>
+
+<script>
+window.addEventListener("scroll", () => {
+document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 50);
+});
+
+const sections = document.querySelectorAll('.section');
+
+window.addEventListener('scroll', () => {
+sections.forEach(sec => {
+const top = sec.getBoundingClientRect().top;
+if(top < window.innerHeight - 100){
+sec.classList.add('show');
+}
+});
+});
+</script>
+
+</body>
+</html>
